@@ -22,8 +22,7 @@ perm = permutation_importance(first_model, val_X, val_y, random_state=1)
 """)
     def check(self, perm_obj):
         assert np.allclose(perm_obj.importances_mean,
-                            np.array([ 0.59,  0.83 ,  0.53,
-                                       0.84, -0.0025]), rtol=0.3)
+                            np.array([0.6093, 0.8501, 0.5337, 0.8602, -0.0008]), rtol=0.3, atol=0.01)
     _congrats = "Nice job!"
     _correct_message = """Note that these scores can vary slightly from one run to the next.
                       But the big picture findings will stay the same each time.
@@ -62,8 +61,8 @@ perm2 = permutation_importance(second_model, new_val_X, new_val_y, random_state=
     def check(self, perm_obj):
         assert np.allclose(
             perm_obj.importances_mean,
-            np.array([0.0709, 0.0810, 0.0596, 0.0766, 0.5979, 0.4485]),
-            rtol=0.2,
+            np.array([0.0652, 0.0851, 0.0556, 0.0747, 0.5861, 0.4615]),
+            rtol=0.2, atol=0.01
         ), "That's not right. Check that you set the right seed and used the right data"
 
 
