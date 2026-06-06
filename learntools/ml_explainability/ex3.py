@@ -142,7 +142,7 @@ y = X1 * X2
 """)
 
     def check(self, importance, disp):
-        X1_imp = importance.feature_importances_[0]
+        X1_imp = importance.importances_mean[0]
         pdpResult = disp.pd_results[0]['average'][0]
         pdpRange = max(pdpResult) - min(pdpResult)
         assert (X1_imp > 0.5), ("Tested that X1 has an importance > 0.5. "

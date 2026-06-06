@@ -13,17 +13,15 @@ class WhichFeaturesAreUseful(ThoughtExperiment):
 
 class FirstPermImportance(CodingProblem):
     _var = 'perm'
-    _hint = 'The only thing you need to change is the first argument to `PermutationImportance()`. Find the right model name in the code above'
+    _hint = 'The only thing you need to change is the first argument to `permutation_importance()`. Find the right model name in the code above'
     _solution = CS(
 """
-import eli5
-from eli5.sklearn import PermutationImportance
+from sklearn.inspection import permutation_importance
 
-perm = PermutationImportance(first_model, random_state=1).fit(val_X, val_y)
-eli5.show_weights(perm, feature_names = base_features)
+perm = permutation_importance(first_model, val_X, val_y, random_state=1)
 """)
     def check(self, perm_obj):
-        assert np.allclose(perm_obj.feature_importances_,
+        assert np.allclose(perm_obj.importances_mean,
                             np.array([ 0.59,  0.83 ,  0.53,
                                        0.84, -0.0025]), rtol=0.3)
     _congrats = "Nice job!"
@@ -56,17 +54,14 @@ X = data[features_2]
 new_train_X, new_val_X, new_train_y, new_val_y = train_test_split(X, y, random_state=1)
 second_model = RandomForestRegressor(n_estimators=30, random_state=1).fit(new_train_X, new_train_y)
 
-# Create a PermutationImportance object on second_model and fit it to new_val_X and new_val_y
-perm2 = PermutationImportance(second_model, random_state=1).fit(new_val_X, new_val_y)
-
-# show the weights for the permutation importance you just calculated
-eli5.show_weights(perm2, feature_names = features_2)
+# Calculate permutation importance on second_model
+perm2 = permutation_importance(second_model, new_val_X, new_val_y, random_state=1)
 """
     )
 
     def check(self, perm_obj):
         assert np.allclose(
-            perm_obj.feature_importances_,
+            perm_obj.importances_mean,
             np.array([0.0709, 0.0810, 0.0596, 0.0766, 0.5979, 0.4485]),
             rtol=0.2,
         ), "That's not right. Check that you set the right seed and used the right data"

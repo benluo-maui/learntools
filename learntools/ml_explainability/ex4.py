@@ -12,11 +12,12 @@ class SummarizeModel(ThoughtExperiment):
 # Use permutation importance as a succinct model summary
 # A measure of model performance on validation data would be useful here too
 
-import eli5
-from eli5.sklearn import PermutationImportance
+from sklearn.inspection import permutation_importance
+import pandas as pd
 
-perm = PermutationImportance(my_model, random_state=1).fit(val_X, val_y)
-eli5.show_weights(perm, feature_names = val_X.columns.tolist())
+perm = permutation_importance(my_model, val_X, val_y, random_state=1)
+importances = pd.Series(perm.importances_mean, index=val_X.columns).sort_values(ascending=False)
+print(importances)
 """
     )
 
